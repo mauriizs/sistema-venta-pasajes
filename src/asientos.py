@@ -40,13 +40,14 @@ def asiento_esta_libre(grilla: list[list[str]], fila: int, columna: int) -> bool
 
 
 def contar_libres(grilla: list[list[str]]) -> int:
-    """Cuenta cuántas celdas 'L' hay en la grilla."""
-    total = 0
-    for fila in grilla:
-        for celda in fila:
-            if celda == LIBRE:
-                total += 1
-    return total
+    """Cuenta cuántas celdas 'L' hay en la grilla, de forma recursiva.
+       Caso base: grilla vacía (sin filas) → 0.
+       Caso recursivo: libres de la primera fila + libres del resto de las filas."""
+    if not grilla:                          # caso base: no quedan filas → 0
+        return 0
+    primera_fila = grilla[0]                # la fila que se cuenta ahora
+    resto = grilla[1:]                       # todas las filas menos la primera (lista nueva)
+    return primera_fila.count(LIBRE) + contar_libres(resto)
 
 
 def dnis_del_viaje(ventas_del_viaje: list[dict]) -> set[str]:
