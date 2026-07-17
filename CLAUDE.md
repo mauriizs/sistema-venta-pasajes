@@ -2,7 +2,8 @@
 
 Este es un TPO universitario de Python.
 
-Al iniciar, leé material/sesion-anterior.md para saber dónde quedamos.
+Al iniciar, leé material/trayecto.md para el arco completo del proyecto (los hitos, de dónde venimos)
+y material/sesion-anterior.md para el detalle de la última sesión (dónde quedamos exactamente).
 Si necesitás entender el diseño del sistema, leé material/arquitectura-v3.md.
 
 Trabajamos de a un módulo por vez, tal cual se detalla en el archivo de arquitectura-v3.md. Cuando termines algo, avisame y esperá
@@ -16,3 +17,5 @@ No modifiques NUNCA material/arquitectura-v3.md, es de solo lectura. Justamente 
 Usalo de referencia para chequear que los nombres de las funciones y los tipos de datos coincidan siempre, asegurando que el módulo enganche bien con el resto del sistema.
 
 Al cerrar la sesión, actualizá material/sesion-anterior.md con lo que hicimos. Solo lo que hicimos, no lo que falta por hacer. Esto es para que la próxima vez que volvamos a trabajar, sepamos dónde quedamos. Yo te voy a avisar cuando terminemos la sesión, así que no te preocupes por eso.
+
+Además, si la sesión dejó un hito relevante (una entrega, una funcionalidad nueva, un cambio grande), agregá UNA línea al final de material/trayecto.md con la fecha. Ese archivo NO se reescribe, solo se le suma abajo; mantenelo compacto (un hito por línea, máx 2 líneas). Si la sesión fue menor, no hace falta tocarlo.

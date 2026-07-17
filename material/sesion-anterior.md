@@ -42,11 +42,25 @@ recursividad** al proyecto y defenderla (defensa individual, breve).
     funciona (código) / el recorrido. Mismo formato que el otro instructivo
     (En pantalla + Notas del orador), pero breve porque la defensa individual es corta.
 
+### PowerPoint generado
+- Mauri generó el `.pptx` a partir de `powerpoint-indicaciones.md` (Claude web) y
+  commiteó todo el material (`material/recursividad/` + la sesión).
+
 ## Estado actual
 - Recursividad implementada, testeada (82 en verde) y entregada en `main` y `develop`.
-- Los dos archivos de `material/recursividad/` quedaron **sin commitear** (Mauri los
-  commitea).
+- Material de defensa completo y commiteado. PowerPoint listo.
 
-## Nota: la sesión NO se cerró
-- Quedó pendiente la **práctica de preguntas tipo profe** sobre la recursividad (para
-  llegar afilado a la defensa). Se retoma la próxima vez.
+## Pendiente para la próxima: PRÁCTICA de preguntas tipo profe
+Quedó a mitad la práctica de defensa oral. Retomar con estas preguntas (Mauri
+responde con sus palabras, Claude corrige). Primera tanda ya planteada, sin responder:
+
+1. ¿Qué es la recursividad? (en una o dos frases)
+2. ¿Cuáles son las dos partes obligatorias de toda función recursiva y para qué sirve
+   cada una? (caso base / caso recursivo)
+3. En el proyecto, ¿en qué función se metió la recursividad y qué hace (qué recibe y
+   qué devuelve)? (`contar_libres`, recibe la grilla, devuelve cantidad de libres)
+
+Después de esas tres, seguir subiendo dificultad: por qué se eligió esa función y no
+otra (el tema del `reduce`), cómo se garantiza que corte, si modifica la grilla
+original (`[1:]` crea lista nueva), la pila de llamadas, y recursión vs. iteración.
+El machete completo está en `material/recursividad/explicacion.md`.
