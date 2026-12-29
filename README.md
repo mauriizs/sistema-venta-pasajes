@@ -1,10 +1,10 @@
-# Sistema de Gestión y Venta de Pasajes de Micro
+# Sistema de Venta de Pasajes de Micro
 
-> Trabajo Práctico Obligatorio · **Algoritmos y Estructura de Datos I** · UADE
+Aplicación de consola (CLI) en Python puro para gestionar y vender pasajes de
+micro: usuarios con roles, catálogo de viajes, venta a varios pasajeros en una sola
+operación, mapa de asientos y reportes, con persistencia en JSON y 82 tests unitarios.
 
-Sistema de gestión y venta de pasajes de micro por consola (CLI), desarrollado en
-Python puro. Maneja usuarios con roles, catálogo de viajes, venta de pasajes con
-selección de asientos y reportes, con persistencia en archivos JSON.
+> Proyecto grupal de **Algoritmos y Estructura de Datos I** · UADE
 
 ---
 
@@ -24,6 +24,38 @@ selección de asientos y reportes, con persistencia en archivos JSON.
 
 ---
 
+## Ejemplo de uso
+
+Mapa de asientos durante una venta, con el primer pasajero ya cargado:
+
+```
+        MAPA DE ASIENTOS   (L=libre  O=ocupado)
+        C1   C2   C3   C4
+  Fila 1  O    L    L    L
+  Fila 2  L    L    L    L
+  Fila 3  L    L    L    L
+  Fila 4  L    L    L    L
+  Fila 5  L    L    L    L
+```
+
+Comprobante emitido al confirmar:
+
+```
+============================================
+           COMPROBANTE DE PASAJE
+============================================
+  Ticket : T0001        Viaje: V001
+  Empresa: Via Bariloche
+  Tramo  : Buenos Aires -> Bariloche
+  Fecha  : 20/05/2026   Hora: 14:30
+  DNI    : 30111222
+  Asiento: fila 1, columna 1
+  Precio : $58,000.00
+============================================
+```
+
+---
+
 ## Requisitos
 
 - **Python 3.10 o superior** (se usan type hints con la sintaxis `X | None`).
@@ -34,10 +66,9 @@ selección de asientos y reportes, con persistencia en archivos JSON.
 
 ## Cómo ejecutar
 
-Desde la carpeta del proyecto:
-
 ```bash
-cd src
+git clone https://github.com/mauriizs/sistema-venta-pasajes.git
+cd sistema-venta-pasajes/src
 python main.py
 ```
 
@@ -65,11 +96,10 @@ En cualquier dato que se pida, ingresar `0` cancela y vuelve al nivel anterior.
 
 ## Tests
 
-El proyecto incluye una suite de pruebas unitarias con `unittest` (biblioteca
-estándar). Se ejecuta desde la carpeta `src`:
+El proyecto incluye 82 pruebas unitarias con `unittest` (biblioteca
+estándar). Se ejecutan desde la carpeta `src`:
 
 ```bash
-cd src
 python -m unittest discover -s tests
 ```
 
@@ -78,7 +108,7 @@ python -m unittest discover -s tests
 ## Estructura del proyecto
 
 ```
-tpo-sistema-pasajes/
+sistema-venta-pasajes/
 ├── data/                     # Persistencia (archivos JSON)
 │   ├── usuarios.json
 │   ├── viajes.json
@@ -106,7 +136,7 @@ Esto mantiene la lógica de negocio testeable y aislada de la entrada/salida.
 
 ---
 
-## Dónde se usa cada concepto del TP2
+## Conceptos aplicados
 
 | Concepto | Dónde se implementa |
 |----------|---------------------|
@@ -117,6 +147,7 @@ Esto mantiene la lógica de negocio testeable y aislada de la entrada/salida.
 | **Archivos** | Persistencia en JSON de las tres estructuras (`data/`) |
 | **Pruebas unitarias** | `unittest` sobre lógica pura y reglas de dominio (`src/tests/test_sistema.py`) |
 | **Listas / matriz** | Mapa de asientos: grilla 5x4 derivada de las ventas |
+| **Recursividad** | `contar_libres`: cuenta los asientos libres de la grilla fila por fila |
 | **lambda / map / filter / reduce** | `buscar_viajes` y `ventas_de_boletero` (filter + lambda); `map` en la venta múltiple; `calcular_recaudacion` (reduce) |
 | **Expresiones regulares** | Validación de formato (DNI, email, teléfono, fecha, hora) en `validaciones.py` |
 
